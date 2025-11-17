@@ -1,30 +1,18 @@
+<!-- child_a/src/App.vue -->
 <template>
-  <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
-  </nav>
-  <router-view/>
+  <div id="app">
+    <!-- 子应用自己的导航（可选） -->
+    <nav style="padding: 10px; background: #e6f7ff">
+      <span>Child A Internal Nav:</span>
+      <button @click="$router.push('/')">Home</button>
+      <button @click="$router.push('/about')">About</button>
+    </nav>
+    <div id="micro-container"></div>
+    <!-- 路由出口 -->
+    <router-view />
+  </div>
 </template>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-
-nav {
-  padding: 30px;
-}
-
-nav a {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-nav a.router-link-exact-active {
-  color: #42b983;
-}
-</style>
+<script setup>
+// 不需要额外逻辑
+</script>
